@@ -512,17 +512,11 @@ h3.lg{font-size:clamp(28px,3.4vw,44px)}
 .onums+.block{margin-top:96px}
 .opts+.block{margin-top:112px}
 @media (max-width:760px){.said{grid-template-columns:1fr}.flow li{grid-template-columns:1fr 1fr;padding:20px;gap:16px}.fl-t{grid-column:1/-1}.flow .shot{width:100%}}
-.cf-tabs{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:28px}
-.cf-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);min-width:0}
-.cf-tabs button svg{width:100%;max-width:112px;height:auto;aspect-ratio:1;font-family:var(--f-display)}
-.cf-tabs button b{font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;border-radius:999px;padding:6px 12px}
-.cf-tabs button.new b{color:var(--pink)}
-.cf-tabs button[aria-selected="true"] b{background:var(--ink);color:var(--paper)}
-.cf-tabs button.new[aria-selected="true"] b{color:var(--pink)}
-.cf-tabs .cf-line{position:absolute;left:0;width:100%;top:36px;height:40px;pointer-events:none}
-.cf-line path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
-@media (max-width:700px){.cf-tabs{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}.cf-tabs .cf-line{display:none}.cf-tabs button svg{max-width:84px}.cf-tabs button b{font-size:13px;padding:5px 9px}}
-@media (prefers-reduced-motion:no-preference){.cf-tabs button svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.cf-tabs button:hover svg,.cf-tabs button[aria-selected="true"] svg{transform:translateY(-5px)}}
+.cf-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.cf-tabs button{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer}
+.cf-tabs button span{font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--ink-3)}
+.cf-tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.cf-tabs button[aria-selected="true"] span{color:var(--pink)}
 .cf-pair{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
 .cf-pair>article{border-radius:var(--r);padding:36px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .cf-h{background:var(--pink-soft)}
@@ -535,13 +529,16 @@ h3.lg{font-size:clamp(28px,3.4vw,44px)}
 .cf-pair p{font-size:18px;color:var(--ink-2)}
 .cf-shot{margin-top:12px;display:flex;justify-content:center}
 .cf-shot .slot{width:200px;aspect-ratio:374/769;max-width:100%}
-@media (max-width:760px){.cf-pair{grid-template-columns:1fr}.cf-pair>article{padding:24px}}
+@media (max-width:760px){.cf-pair{grid-template-columns:1fr}.cf-pair>article{padding:24px}.cf-tabs button{font-size:14px;padding:7px 14px}}
 @media (prefers-reduced-motion:no-preference){.cf-pair:not([hidden]){animation:rise .5s cubic-bezier(.2,.8,.2,1) both}}
 .cf-fig{margin-top:auto;width:120px;height:auto;align-self:flex-start}
 @media (prefers-reduced-motion:no-preference){
   .ba-box,.find,.proc>li,.cf-pair>article,.hs,.opts .feat{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
   .ba-box:hover,.find:hover,.proc>li:hover,.cf-pair>article:hover,.hs:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,20,.08)}
   .feat:hover,.opts .feat:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 14px 30px rgba(20,20,20,.1)}
+  .cf-tabs button{transition:transform .2s,background-color .2s,color .2s}
+  .cf-tabs button:hover{transform:translateY(-2px)}
+  .cf-tabs button[aria-selected="false"]:hover{background:var(--card)}
   .scen span,.lab,.cf-lab,.t54{transition:transform .2s}
   .lab:hover,.cf-lab:hover,.t54:hover{transform:scale(1.08)}
   .onums>div{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
@@ -555,11 +552,12 @@ h3.lg{font-size:clamp(28px,3.4vw,44px)}
 .opts.pair2 .phone.mp.phimg{background:var(--ink);padding:7px;border-radius:36px;aspect-ratio:9/18.5}
 .opts.pair2 .phone.mp.phimg .scr{background:var(--card);border-radius:29px;overflow:hidden;display:flex}
 .opts.pair2 .scr video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.opts.pair2 .phone.mp.phimg.fit{aspect-ratio:auto;height:auto}
+.opts.pair2 .fit .scr video{height:auto}
 @media (max-width:700px){.opts.pair2{grid-template-columns:1fr}.opts.pair2 .phone.mp{width:min(68%,260px)}}
 .opts .ft p{font-size:17px;color:var(--ink-2);max-width:none}
 .opts.pair2 .ft{gap:10px}
 .opts.pair2 .cap b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px}
-.opts.pair2 .on .cap{color:var(--ink);font-weight:600}
 /* type scale matched to the GAuth case study: same sizes, same weights, same tracking */
 h2.big{letter-spacing:-.035em}
 h3{letter-spacing:-.02em}
@@ -930,13 +928,13 @@ h3{letter-spacing:-.02em}
 <section id="cards">
   <div class="wrap">
     <div class="head">
-      <span class="pill">Deep dive · Cards in a chat</span>
+      <span class="pill">Deep dive · Interaction</span>
       <h2 class="big">We gave up chat history <span class="pk">to keep the focus on plans.</span></h2>
       <p class="lede">In a long chat, earlier cards got buried. I built three prototypes and tested them with 10 people, in two rounds.</p>
     </div>
-    <div class="ba-row">
-      <div class="ba-box b"><div class="t"><span class="lab">BEFORE</span><p class="cap"><b>Scroll the whole chat.</b> Hard to go back and find a card.</p></div><div class="shot"><span class="slot">Video: A, long scroll of messages and cards</span></div></div>
-      <div class="ba-box a"><div class="t"><span class="lab">AFTER</span><p class="cap"><b>One swipe, one card.</b> The chat in between steps aside. The event cards are easier to find.</p></div><div class="shot"><span class="slot">Video: C, one swipe flips one card</span></div></div>
+    <div class="opts pair2">
+      <article class="feat"><div class="ft"><span class="lab">BEFORE</span><p class="cap"><b>Scroll the whole chat.</b> Hard to go back and find a card.</p></div><div class="fshot"><div class="phone mp phimg fit"><div class="scr"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/chat-history-before-poster.webp" aria-label="Scrolling back through the chat, where earlier event cards are shrunk into small rows" width="720" height="1582"><source src="../images/wander/chat-history-before.mp4?v=20261130a" type="video/mp4"></video></div></div></div></article>
+      <article class="feat on"><div class="ft"><span class="lab">AFTER</span><p class="cap"><b>One swipe, one card.</b> The chat in between steps aside. The event cards are easier to find.</p></div><div class="fshot"><div class="phone mp phimg fit"><div class="scr"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/chat-history-after-poster.webp" aria-label="Swiping back through the chat, where each swipe brings one full event card into view" width="720" height="1582"><source src="../images/wander/chat-history-after.mp4?v=20261130a" type="video/mp4"></video></div></div></div></article>
     </div>
   </div>
 </section>
@@ -947,7 +945,7 @@ h3{letter-spacing:-.02em}
       <span class="pill">Core flow</span>
       <h2 class="big">What a friend does. <span class="pk">What Wander does.</span></h2>
     </div>
-    <div class="cf-tabs" role="tablist" aria-label="Core flow steps"><svg class="cf-line" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M50 20 Q100 36 150 20 Q200 4 250 20 Q300 36 350 20 Q400 4 450 20 Q500 36 550 20"/></svg><button type="button" role="tab" id="cf-t0" aria-selected="true" aria-controls="cf-p0" class="new"><svg viewBox="39 69 167 167" aria-hidden="true"><circle cx="128" cy="158" r="78" fill="#111111"/><circle cx="120" cy="150" r="78" fill="#FF4FA3" stroke="#111111" stroke-width="6"/><g transform="translate(120 150) scale(1.15)"><path d="M-34 -26H34A12 12 0 0 1 46 -14V14A12 12 0 0 1 34 26H-10L-26 40V26H-34A12 12 0 0 1 -46 14V-14A12 12 0 0 1 -34 -26Z" fill="#FFFBFD" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><text y="13" text-anchor="middle" font-size="40" font-weight="800" fill="#111111">?</text></g></svg><b>Ask</b></button><button type="button" role="tab" id="cf-t1" aria-selected="false" aria-controls="cf-p1"><svg viewBox="271 69 167 167" aria-hidden="true"><circle cx="360" cy="158" r="64" fill="#111111"/><circle cx="352" cy="150" r="64" fill="#FFFBFD" stroke="#111111" stroke-width="6"/><g transform="translate(352 150) scale(1)"><rect x="-30" y="-38" width="60" height="76" rx="10" fill="#FFFBFD" stroke="#111111" stroke-width="5"/><rect x="-22" y="-30" width="44" height="34" rx="6" fill="#FFE14D" stroke="#111111" stroke-width="4"/><rect x="-22" y="12" width="32" height="7" rx="3.5" fill="#111111"/><rect x="-22" y="24" width="20" height="6" rx="3" fill="#BDB3BC"/></g></svg><b>Suggest</b></button><button type="button" role="tab" id="cf-t2" aria-selected="false" aria-controls="cf-p2" class="new"><svg viewBox="503 69 167 167" aria-hidden="true"><circle cx="592" cy="158" r="78" fill="#111111"/><circle cx="584" cy="150" r="78" fill="#FF4FA3" stroke="#111111" stroke-width="6"/><g transform="translate(584 150) scale(1.15)"><g stroke="#111111" stroke-width="5" stroke-linecap="round"><path d="M-34 -18H34M-34 18H34"/></g><circle cx="12" cy="-18" r="11" fill="#FFFBFD" stroke="#111111" stroke-width="5"/><circle cx="-14" cy="18" r="11" fill="#FFE14D" stroke="#111111" stroke-width="5"/></g></svg><b>Adjust</b></button><button type="button" role="tab" id="cf-t3" aria-selected="false" aria-controls="cf-p3"><svg viewBox="735 69 167 167" aria-hidden="true"><circle cx="824" cy="158" r="64" fill="#111111"/><circle cx="816" cy="150" r="64" fill="#FFFBFD" stroke="#111111" stroke-width="6"/><g transform="translate(816 150) scale(1)"><circle cx="-16" cy="-6" r="18" fill="#FFE14D" stroke="#111111" stroke-width="5"/><circle cx="18" cy="-2" r="18" fill="#FF4FA3" stroke="#111111" stroke-width="5"/><path d="M-40 34C-40 14 8 14 8 34Z" fill="#2340FF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><path d="M-6 38C-6 18 42 18 42 38Z" fill="#FFE14D" stroke="#111111" stroke-width="5" stroke-linejoin="round"/></g></svg><b>Who’s going</b></button><button type="button" role="tab" id="cf-t4" aria-selected="false" aria-controls="cf-p4"><svg viewBox="967 69 167 167" aria-hidden="true"><circle cx="1056" cy="158" r="64" fill="#111111"/><circle cx="1048" cy="150" r="64" fill="#FFFBFD" stroke="#111111" stroke-width="6"/><g transform="translate(1048 150) scale(1)"><rect x="-36" y="-28" width="72" height="50" rx="14" fill="#FFFBFD" stroke="#111111" stroke-width="5"/><path d="M-20 22L-26 38L-6 22" fill="#FFFBFD" stroke="#111111" stroke-width="5" stroke-linejoin="round"/><g fill="#111111"><circle cx="-16" cy="-3" r="5"/><circle cx="0" cy="-3" r="5"/><circle cx="16" cy="-3" r="5"/></g></g></svg><b>Bring you in</b></button><button type="button" role="tab" id="cf-t5" aria-selected="false" aria-controls="cf-p5"><svg viewBox="1199 69 167 167" aria-hidden="true"><circle cx="1288" cy="158" r="64" fill="#111111"/><circle cx="1280" cy="150" r="64" fill="#FFFBFD" stroke="#111111" stroke-width="6"/><g transform="translate(1280 150) scale(1)"><path d="M0 34C-46 6 -40 -34 -14 -34C-4 -34 0 -26 0 -22C0 -26 4 -34 14 -34C40 -34 46 6 0 34Z" fill="#FF4FA3" stroke="#111111" stroke-width="5" stroke-linejoin="round"/></g></svg><b>Follow up</b></button></div>
+    <div class="cf-tabs" role="tablist" aria-label="Core flow steps"><button type="button" role="tab" id="cf-t0" aria-selected="true" aria-controls="cf-p0"><span>01</span>Ask</button><button type="button" role="tab" id="cf-t1" aria-selected="false" aria-controls="cf-p1"><span>02</span>Suggest</button><button type="button" role="tab" id="cf-t2" aria-selected="false" aria-controls="cf-p2"><span>03</span>Adjust</button><button type="button" role="tab" id="cf-t3" aria-selected="false" aria-controls="cf-p3"><span>04</span>Who’s going</button><button type="button" role="tab" id="cf-t4" aria-selected="false" aria-controls="cf-p4"><span>05</span>Bring you in</button><button type="button" role="tab" id="cf-t5" aria-selected="false" aria-controls="cf-p5"><span>06</span>Follow up</button></div>
     <div class="cf">
       <div class="cf-pair" role="tabpanel" id="cf-p0" aria-labelledby="cf-t0">
         <article class="cf-h"><div class="cf-top"><span class="cf-lab">A friend</span><span class="cf-n">1 / 6</span></div><h3>“Hey Mia, what are you doing for Halloween?”</h3><p>A friend starts with a question.</p></article>
