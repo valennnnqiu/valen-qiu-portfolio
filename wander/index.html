@@ -553,6 +553,9 @@ h3.lg{font-size:clamp(28px,3.4vw,44px)}
 .opts.pair2 .scr video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .opts.pair2 .phone.mp.phimg.fit{aspect-ratio:auto;height:auto}
 .opts.pair2 .fit .scr video{height:auto}
+.opts.pair2 .fshot{margin-top:auto}
+.opts.pair2 .phone.mp.phimg.bare{background:none;padding:0;border-radius:0;aspect-ratio:auto;height:auto}
+.opts.pair2 .phone.mp.bare img{display:block;width:100%;height:auto}
 @media (max-width:700px){.opts.pair2{grid-template-columns:1fr}.opts.pair2 .phone.mp{width:min(68%,260px)}}
 .opts .ft p{font-size:17px;color:var(--ink-2);max-width:none}
 .opts.pair2 .ft{gap:10px}
@@ -809,9 +812,9 @@ h3{letter-spacing:-.02em}
       <span class="pill">First try</span>
       <h2 class="big">I redesigned the feed first. <span class="pk">It wasn’t enough.</span></h2>
     </div>
-    <div class="ba-row">
-      <div class="ba-box b"><div class="t"><span class="lab">ORIGINAL</span><p class="cap"><b>An endless feed.</b> The same groups, again and again.</p></div><div class="shot"><img src="../images/wander/first-try-original.webp" alt="The original Wander feed: a Montreal skiing trip group card with a Join button" width="560" height="1149" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div></div>
-      <div class="ba-box b"><div class="t"><span class="lab">REDESIGN</span><p class="cap"><b>Six cards + an AI that explains them.</b> Still no taps.</p></div><div class="shot"><img src="../images/wander/first-try-redesign.webp" alt="The redesigned Wander feed: one Toronto Clubbing card with an RSVP button and an AI line below" width="560" height="1149" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div></div>
+    <div class="opts pair2">
+      <article class="feat"><div class="ft"><span class="lab">ORIGINAL</span><p class="cap"><b>An endless feed.</b> The same groups, again and again.</p></div><div class="fshot"><div class="phone mp phimg bare"><img src="../images/wander/first-try-original.webp" alt="The original Wander feed: a Montreal skiing trip group card with a Join button" width="560" height="1149" loading="lazy"></div></div></article>
+      <article class="feat"><div class="ft"><span class="lab">REDESIGN</span><p class="cap"><b>Six cards + an AI that explains them.</b> Still no taps.</p></div><div class="fshot"><div class="phone mp phimg bare"><img src="../images/wander/first-try-redesign.webp" alt="The redesigned Wander feed: one Toronto Clubbing card with an RSVP button and an AI line below" width="560" height="1149" loading="lazy"></div></div></article>
     </div>
   </div>
 </section>
@@ -981,9 +984,9 @@ h3{letter-spacing:-.02em}
       <h2 class="big">33 tests got Wander live. <span class="pk">Real people found the rest.</span></h2>
       <p class="lede">33 tests had to pass before launch. They held launch back once. After launch, we found new cases every week and turned them into tests.</p>
     </div>
-    <div class="ba-row">
-      <div class="ba-box b"><div class="t"><span class="lab">BEFORE</span><p class="cap"><b>“No.”<br>“Got it.”</b> Wander never asked why.</p></div><div class="shot"><span class="slot">Image: user taps “Not my thing” on a hike</span></div></div>
-      <div class="ba-box a"><div class="t"><span class="lab">AFTER</span><p class="cap"><b>“No.”<br>“Why not?”</b> The reason leads to a better pick.</p></div><div class="shot"><span class="slot">Image: the follow-up question and new card</span></div></div>
+    <div class="opts pair2">
+      <article class="feat"><div class="ft"><span class="lab">BEFORE</span><p class="cap"><b>“No.”<br>“Got it.”</b> Wander never asked why.</p></div><div class="fshot"><div class="phone mp phimg"><div class="scr"><span class="slot">Image: user taps “Not my thing” on a hike</span></div></div></div></article>
+      <article class="feat on"><div class="ft"><span class="lab">AFTER</span><p class="cap"><b>“No.”<br>“Why not?”</b> The reason leads to a better pick.</p></div><div class="fshot"><div class="phone mp phimg"><div class="scr"><span class="slot">Image: the follow-up question and new card</span></div></div></div></article>
     </div>
   </div>
 </section>
@@ -1090,7 +1093,7 @@ document.querySelectorAll('#nav-mobile-menu a').forEach(a=>a.addEventListener('c
   var ct=[].slice.call(document.querySelectorAll('.cf-tabs [role=tab]'));
   ct.forEach(function(t){t.addEventListener('click',function(){ct.forEach(function(u){var on=u===t;u.setAttribute('aria-selected',on?'true':'false');document.getElementById(u.getAttribute('aria-controls')).hidden=!on;});});});
   if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-    var els=[].slice.call(document.querySelectorAll('.head,.feats,.hs,.finds,.friendmap,.opts,.proc,.ba-row,.onums,.lessons li'));
+    var els=[].slice.call(document.querySelectorAll('.head,.feats,.hs,.finds,.friendmap,.opts,.proc,.onums,.lessons li'));
     var vh=window.innerHeight;
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add('reveal');io.observe(el)}});
