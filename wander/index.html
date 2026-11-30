@@ -708,6 +708,24 @@ h3{letter-spacing:-.02em}
 .hero .tag{text-wrap:balance}
 /* dark "turn" headline: same, calmer size on every case study */
 @media (min-width:701px){ .turn h2{font-size:clamp(36px,4.6vw,62px)} }
+/* deep dive: cards in a chat */
+.trade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trade figure{border-radius:var(--r);padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;min-width:0}
+.tr-no{background:var(--paper-2)}
+.tr-yes{background:var(--card);box-shadow:inset 0 0 0 2px var(--pink)}
+.tr-lab{align-self:flex-start;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 14px;background:var(--card);color:var(--ink-3)}
+.tr-yes .tr-lab{background:var(--pink);color:var(--ink)}
+.trade .shot{width:min(100%,240px)}
+.tr-no .shot{opacity:.55}
+.trade figcaption{font-size:18px;color:var(--ink-2);text-align:center;max-width:32ch}
+.tr-yes figcaption{color:var(--ink);font-weight:600}
+.tr-res{margin-top:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.tr-dots{display:flex;gap:8px}
+.tr-dots i{width:26px;height:26px;border-radius:50%;background:var(--pink);border:2px solid var(--ink)}
+.tr-dots i.o{background:transparent;border-color:var(--ink-3)}
+.tr-res p{font-size:clamp(18px,1.8vw,22px);color:var(--ink-2)}
+.tr-res b{color:var(--ink);font-weight:700}
+@media (max-width:700px){.trade{grid-template-columns:1fr}.trade figure{padding:22px}.tr-dots i{width:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -735,6 +753,7 @@ h3{letter-spacing:-.02em}
     <li><a class="cs-toc-item" href="#research">Research</a></li>
     <li><a class="cs-toc-item" href="#insight">Insight</a></li>
     <li><a class="cs-toc-item" href="#v3">Decision</a></li>
+    <li><a class="cs-toc-item" href="#cards">Deep dive</a></li>
     <li><a class="cs-toc-item" href="#flow">Core flow</a></li>
     <li><a class="cs-toc-item" href="#after">After launch</a></li>
     <li><a class="cs-toc-item" href="#outcome">Outcome</a></li>
@@ -942,6 +961,24 @@ h3{letter-spacing:-.02em}
   </div>
 </section>
 
+<section id="cards">
+  <div class="wrap">
+    <div class="head">
+      <span class="pill">Deep dive · Cards in a chat</span>
+      <h2 class="big">We gave up chat history <span class="pk">to keep the focus on plans.</span></h2>
+      <p class="lede">In a long chat, earlier cards got buried. I built three prototypes and tested them with 10 people, in two rounds.</p>
+    </div>
+    <div class="trade">
+      <figure class="tr-no"><span class="tr-lab">A · Scroll the whole chat</span><div class="shot"><span class="slot">Video: A, long scroll of messages and cards</span></div><figcaption>Feels like any AI chat. Old cards get lost.</figcaption></figure>
+      <figure class="tr-yes"><span class="tr-lab">C · One swipe, one card ✦</span><div class="shot"><span class="slot">Video: C, one swipe flips one card</span></div><figcaption>The chat in between steps aside. The plan stays in focus.</figcaption></figure>
+    </div>
+    <div class="tr-res">
+      <div class="tr-dots" aria-label="6 of 10 picked C"><i></i><i></i><i></i><i></i><i></i><i></i><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></div>
+      <p><b>6 of 10 picked C.</b> “The cards are easier to find.”</p>
+    </div>
+  </div>
+</section>
+
 <section id="flow" class="tint">
   <div class="wrap">
     <div class="head">
@@ -1106,7 +1143,7 @@ document.querySelectorAll('#nav-mobile-menu a').forEach(a=>a.addEventListener('c
   var ct=[].slice.call(document.querySelectorAll('.cf-tabs [role=tab]'));
   ct.forEach(function(t){t.addEventListener('click',function(){ct.forEach(function(u){var on=u===t;u.setAttribute('aria-selected',on?'true':'false');document.getElementById(u.getAttribute('aria-controls')).hidden=!on;});});});
   if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-    var els=[].slice.call(document.querySelectorAll('.head,.feats,.hs,.finds,.journey,.opts,.proc,.ba-row,.onums,.lessons li'));
+    var els=[].slice.call(document.querySelectorAll('.head,.feats,.hs,.finds,.journey,.opts,.proc,.trade,.ba-row,.onums,.lessons li'));
     var vh=window.innerHeight;
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(el){if(el.getBoundingClientRect().top>vh){el.classList.add('reveal');io.observe(el)}});
