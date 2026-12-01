@@ -681,6 +681,10 @@ h3{letter-spacing:-.02em}
 /* dark "turn" headline: same, calmer size on every case study */
 @media (min-width:701px){ .turn h2{font-size:clamp(36px,4.6vw,62px)} }
 /* deep dive: cards in a chat */
+/* highlights: three cards */
+.feats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feats.three .phone.mp{width:66%}
+@media (max-width:900px){.feats.three{grid-template-columns:1fr}.feats.three .phone.mp{width:52%}}
 /* friend invite map */
 .friendmap{margin:40px 0 0}
 .friendmap svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
@@ -776,12 +780,11 @@ h3{letter-spacing:-.02em}
 
 <section id="highlights">
   <div class="wrap">
-    <div class="head"><span class="pill">Highlights</span></div>
-    <div class="feats">
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Halloween question"><div class="scr"><span class="slot">Image: “Halloween’s this Saturday. Got plans yet?” with 3 chips</span></div></div></div><div class="ft"><span class="k">Ask</span><h3>Ask before showing.</h3><p>Two real plans, not an open question.</p></div></article>
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Three picks"><div class="scr"><span class="slot">Image: 3 event cards, top pick badge, one line of why</span></div></div></div><div class="ft"><span class="k">Pick</span><h3>Three picks. One reason each.</h3><p>Built only from real event data.</p></div></article>
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Group chat draft"><div class="scr"><span class="slot">Image: group chat with an AI-drafted first message</span></div></div></div><div class="ft"><span class="k">Join</span><h3>Wander drafts the hello. The user sends it.</h3><p>Who’s going, plus a first message the user can edit.</p></div></article>
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Check-in"><div class="scr"><span class="slot">Image: “How was spooky movie night?” check-in</span></div></div></div><div class="ft"><span class="k">Learn</span><h3>Ask how it went.</h3><p>One plan becomes a habit. A “no” rules out one thing, not everything.</p></div></article>
+    <div class="head"><span class="pill">Highlights</span><h2 class="big">Ask first. <span class="pk">Keep the plan in focus. Bring people in.</span></h2></div>
+    <div class="feats three">
+      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Ask with two real plans"><div class="scr"><span class="slot">Image: a question with two real plans</span></div></div></div><div class="ft"><span class="k">Ask</span><h3>Ask before showing.</h3><p>Two real plans, not an open question.</p></div></article>
+      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="One card at a time"><div class="scr"><span class="slot">Image: version C, one card in focus</span></div></div></div><div class="ft"><span class="k">Focus</span><h3>One swipe, one card.</h3><p>We gave up chat history to keep the plan in focus.</p></div></article>
+      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Group chat draft"><div class="scr"><span class="slot">Image: group chat with an AI-drafted first message</span></div></div></div><div class="ft"><span class="k">Join</span><h3>Wander drafts the hello. The user sends it.</h3><p>The hardest part is the first message.</p></div></article>
     </div>
 
   </div>
