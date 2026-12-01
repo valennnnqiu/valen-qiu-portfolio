@@ -684,6 +684,9 @@ h3{letter-spacing:-.02em}
 /* highlights: three cards */
 .feats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .feats.three .phone.mp{width:66%}
+.feats.three .phone.mp.fit{aspect-ratio:auto;height:auto}
+.feats.three .phone.mp.fit .scr{height:auto}
+.feats.three .fit video{display:block;width:100%;height:auto}
 @media (max-width:900px){.feats.three{grid-template-columns:1fr}.feats.three .phone.mp{width:52%}}
 /* friend invite map */
 .friendmap{margin:40px 0 0}
@@ -782,9 +785,9 @@ h3{letter-spacing:-.02em}
   <div class="wrap">
     <div class="head"><span class="pill">Highlights</span><h2 class="big">Ask first. <span class="pk">Keep the plan in focus. Bring people in.</span></h2></div>
     <div class="feats three">
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Ask with two real plans"><div class="scr"><span class="slot">Image: a question with two real plans</span></div></div></div><div class="ft"><span class="k">Ask</span><h3>Ask before showing.</h3><p>Two real plans, not an open question.</p></div></article>
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="One card at a time"><div class="scr"><span class="slot">Image: version C, one card in focus</span></div></div></div><div class="ft"><span class="k">Focus</span><h3>One swipe, one card.</h3><p>We gave up chat history to keep the plan in focus.</p></div></article>
-      <article class="feat"><div class="fshot"><div class="phone mp phimg" aria-label="Group chat draft"><div class="scr"><span class="slot">Image: group chat with an AI-drafted first message</span></div></div></div><div class="ft"><span class="k">Join</span><h3>Wander drafts the hello. The user sends it.</h3><p>The hardest part is the first message.</p></div></article>
+      <article class="feat"><div class="fshot"><div class="phone mp phimg fit" aria-label="Wander asks what Mia wants to do this week, Mia taps indoor cycling, and one event card appears"><div class="scr"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/hl-ask-poster.webp?v=20261130a" width="600" height="1330"><source src="../images/wander/hl-ask.mp4?v=20261130a" type="video/mp4"></video></div></div></div><div class="ft"><span class="k">Ask</span><h3>Ask before showing.</h3><p>Two real plans, not an open question.</p></div></article>
+      <article class="feat"><div class="fshot"><div class="phone mp phimg fit" aria-label="Swiping back through the chat brings one full event card into view at a time"><div class="scr"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/hl-focus-poster.webp?v=20261130a" width="600" height="1330"><source src="../images/wander/hl-focus.mp4?v=20261130a" type="video/mp4"></video></div></div></div><div class="ft"><span class="k">Focus</span><h3>One swipe, one card.</h3><p>We gave up chat history to keep the plan in focus.</p></div></article>
+      <article class="feat"><div class="fshot"><div class="phone mp phimg fit" aria-label="Mia joins the ride, meets the crew, and Wander drafts an intro that Mia sends"><div class="scr"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/hl-join-poster.webp?v=20261130a" width="600" height="1330"><source src="../images/wander/hl-join.mp4?v=20261130a" type="video/mp4"></video></div></div></div><div class="ft"><span class="k">Join</span><h3>Wander drafts the hello. The user sends it.</h3><p>The hardest part is the first message.</p></div></article>
     </div>
 
   </div>
