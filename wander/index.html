@@ -683,11 +683,11 @@ h3{letter-spacing:-.02em}
 /* deep dive: cards in a chat */
 /* highlights: three cards */
 .feats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.feats.three .phone.mp{width:66%}
+.feats.three .phone.mp{width:calc((clamp(320px,38vw - 40px,440px) - 12px) * .4511 + 12px)}
 .feats.three .phone.mp.fit{aspect-ratio:auto;height:auto}
 .feats.three .phone.mp.fit .scr{height:auto}
 .feats.three .fit video{display:block;width:100%;height:auto}
-@media (max-width:900px){.feats.three{grid-template-columns:1fr}.feats.three .phone.mp{width:52%}}
+@media (max-width:900px){.feats.three{grid-template-columns:1fr}}
 /* friend invite map */
 .friendmap{margin:40px 0 0}
 .friendmap svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
