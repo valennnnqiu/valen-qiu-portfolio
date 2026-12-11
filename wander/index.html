@@ -575,6 +575,33 @@ h3{letter-spacing:-.02em}
 /* outcome numbers scale with their row, so a wide figure like +18.8% never runs into the divider */
 .onums:not(.rs){container-type:inline-size}
 .onums:not(.rs) b{font-size:clamp(30px,7.4cqi,88px)}
+
+/* ── hero v2: title → 1–2 line intro → role/team/results → product video (≈half visible on first screen) ── */
+.hero.v2{padding-block:40px 72px}
+.hero.v2 .hero-txt{max-width:880px}
+.hero.v2 h1{font-size:clamp(52px,6.4vw,96px);line-height:.92;letter-spacing:-.05em;margin-top:18px}
+.hero.v2 .tag{font-size:clamp(22px,2.4vw,32px);margin-top:10px;letter-spacing:-.025em}
+.hero.v2 .lede{margin-top:14px;font-size:clamp(16px,1.35vw,19px);max-width:72ch}
+.hero.v2 .tldr{margin-top:28px}
+.hero.v2 .tldr div{padding-top:14px}
+.hero.v2 .tldr dd{font-size:clamp(15px,1.2vw,17px)}
+.hstage{position:relative;margin-top:32px;height:clamp(420px,72vh,700px);border-radius:28px;background:var(--hs-bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hstage .dev{height:86%;aspect-ratio:var(--hs-ar);position:relative;flex:none}
+.hstage .dev video{display:block;width:100%;height:100%;object-fit:cover}
+.hstage .dev.phone-f{background:#111;border-radius:44px;padding:9px;box-shadow:0 28px 60px rgba(17,17,17,.16)}
+.hstage .dev.phone-f video{border-radius:36px}
+.hstage .dev.own-f{clip-path:inset(.4% .9% round 15% / 7.2%)}
+.hstage .dev.panel-f{border-radius:22px;overflow:hidden;box-shadow:0 28px 60px rgba(17,17,17,.16)}
+.hstage .sticker{position:absolute;z-index:2;align-items:center;box-shadow:0 8px 20px rgba(17,17,17,.10)}
+.hstage .s1{left:auto;top:auto;right:auto;bottom:auto;left:8%;bottom:12%;transform:rotate(-5deg)}
+.hstage .s2{left:auto;top:auto;right:auto;bottom:auto;right:8%;top:12%;transform:rotate(5deg)}
+.hstage .site{position:absolute;right:24px;bottom:24px;margin:0}
+.hstage .hs-stats{position:absolute;left:24px;bottom:24px;z-index:2;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 220px)}
+.hstage .hs-stats .sticker{position:static;transform:none;rotate:none;box-shadow:none;background:rgba(255,255,255,.82);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:10px 16px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;align-items:baseline}
+.hstage .hs-stats .sticker b{font-family:var(--f-display);font-size:20px;font-weight:700;letter-spacing:-.03em;text-transform:none}
+.hstage .hs-stats .sticker:hover{transform:none}
+@media (max-width:900px){.hero.v2 .tldr{grid-template-columns:1fr 1fr}.hstage{height:auto;padding:36px 0 56px}.hstage .dev{height:auto;width:min(58%,250px)}.hstage .hs-stats{position:static;justify-content:center;max-width:none;margin-top:20px}.hstage{flex-direction:column}.hstage .site{display:none}}
+@media (max-height:800px) and (min-width:901px){.hero.v2{padding-top:16px}.hero.v2 .pill{padding:5px 12px;font-size:12px}.hero.v2 h1{font-size:clamp(44px,8vh,72px);margin-top:10px}.hero.v2 .tag{font-size:clamp(19px,3.2vh,26px);margin-top:6px}.hero.v2 .lede{margin-top:8px;font-size:16px}.hero.v2 .tldr{margin-top:18px}.hero.v2 .tldr div{padding-top:10px;gap:4px}.hero.v2 .tldr dd{font-size:15px}.hstage{margin-top:20px}}
 </style>
 <style>body{margin:0}img{max-width:100%}/* ── portfolio header & footer (copied from ../index.html) ── */
 :root{--pf-bg:#F4EFE8;--pf-ink:#0D0D0C;--pf-muted:#8C8A85;--pf-muted2:#B8B5AE;--pf-pink:#E8196E;--pf-pink-d:#C2145C;--pf-border:rgba(13,13,12,.08);--pf-serif:'Instrument Serif',Georgia,serif;--pf-sans:'DM Sans',system-ui,sans-serif;--pf-mono:'DM Mono','Courier New',monospace;--pf-pg:clamp(1.5rem,5vw,5rem);--pf-ease:cubic-bezier(.16,1,.3,1);--pf-ease-out:var(--pf-ease);--pf-t-fast:.25s;--pf-t-base:.5s}
@@ -756,28 +783,26 @@ h3{letter-spacing:-.02em}
   </div>
 </div>
 
-<header class="hero" id="top">
+<header class="hero v2" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="pill rise">Wander Social · 2026</span>
+    <div class="hero-txt">
+      <span class="pill rise">Wander Social · 2026</span>
         <h1 class="rise d1">Wander</h1>
         <p class="tag rise d2">An AI friend for finding hangouts.</p>
         <p class="lede rise d2">Wander helps people in Toronto find events, parties and groups. I redesigned it from a feed you scroll into a friend who asks.</p>
-        <a class="site rise d3" href="https://wander.one" target="_blank" rel="noopener">Visit Wander ↗</a>
-      </div>
-      <div class="hero-art">
-        <div class="phone hp phimg" aria-label="Wander home screen"><div class="scr"><span class="slot">Image: V3 home. AI greeting, two plan chips, “Not my thing”</span></div></div>
-        <span class="sticker ink s1 pop"><b>+25.3%</b>D7 retention</span>
-        <span class="sticker s2 pop"><b>15K+</b>users</span>
-      </div>
     </div>
 
     <dl class="tldr">
       <div><dt>My role</dt><dd>Problem Framing, AI Behavior Spec, UI · Sole Designer</dd></div>
-      <div><dt>With</dt><dd>CEO · 3 Engineers · ML Engineer · Marketing · Ops</dd></div>
+      <div><dt>Team</dt><dd>CEO · 3 Engineers · ML Engineer · Marketing · Ops</dd></div>
       <div><dt>Results</dt><dd>D7 retention +25.3%</dd></div>
     </dl>
+
+    <div class="hstage rise d3" style="--hs-bg:radial-gradient(120% 90% at 70% 10%,#FFE3F0 0%,#FBEEF4 55%,#F6E9F0 100%);--hs-ar:600/1330">
+      <div class="dev phone-f"><video muted loop playsinline autoplay preload="metadata" poster="../images/wander/hl-ask-poster.webp?v=20261130a" aria-label="Wander asks Mia what she wants to do this week, she taps indoor cycling, and one matching event appears"><source src="../images/wander/hl-ask.mp4?v=20261130a" type="video/mp4"></video></div>
+      <div class="hs-stats"><span class="sticker"><b>+25.3%</b>D7 retention</span><span class="sticker"><b>15K+</b>users</span></div>
+      <a class="site rise d3" href="https://wander.one" target="_blank" rel="noopener">Visit Wander ↗</a>
+    </div>
   </div>
 </header>
 

@@ -589,7 +589,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* ── WORK SHOWCASE (vertical, Robin-Noguier-style) ── */
-#work-section{position:relative;height:calc(var(--n,4) * 100vh);padding:0;background:#F4EFE8;border-top:none;--acc:#E8196E;--H:clamp(200px,58vh,560px);--gap:6vh}
+#work-section{position:relative;height:calc(var(--n,4) * 100vh);padding:0;background:#F4EFE8;border-top:none;--acc:#E8196E;--H:clamp(320px,70vh,660px);--gap:8vh}
 .wk-pin{position:sticky;top:0;height:100vh;height:100dvh;min-height:480px;overflow:hidden}
 .wk-eyebrow{position:absolute;left:var(--pg);top:max(96px,12vh);font-family:var(--mono);font-size:.9rem;letter-spacing:.2em;color:var(--ink);z-index:3}
 .wk-d{position:absolute;inset:0}
@@ -601,18 +601,32 @@ a{color:inherit;text-decoration:none}
 .wk-cta{font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:inline-flex;gap:.8rem;align-items:center;cursor:var(--cur-hand);background:none;border:none;font-family:var(--sans);padding:0}
 .wk-cta i{font-style:normal;color:var(--pink);font-size:1.2rem;transition:transform .3s,color .7s}
 .wk-cta:hover i{transform:translateX(6px)}
-.wk-thumb{position:absolute;left:var(--pg);bottom:8vh;width:clamp(170px,16vw,250px);aspect-ratio:16/10;border:4px solid var(--pink);border-radius:4px;overflow:hidden;background:#fff;cursor:var(--cur-hand);transition:transform .4s;z-index:2}
-.wk-thumb:hover{transform:translateY(-4px)}
-.wk-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
-.wk-thumb span{position:absolute;left:0;bottom:0;background:var(--pink);color:#fff;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .55rem}
-.wk-right{position:absolute;right:7vw;top:0;bottom:0;width:min(46vw,760px)}
-.wk-rail{position:absolute;left:0;right:0;top:50%;height:0;transform:translateY(calc(var(--i,0) * (var(--H) + var(--gap)) * -1));transition:transform 1.05s cubic-bezier(.7,0,.15,1)}
+.wk-right{position:absolute;right:6vw;top:0;bottom:0;width:min(44vw,700px)}
+.wk-rail{position:absolute;left:0;right:0;top:50%;height:0;transform:translateY(calc(var(--i,0) * (var(--H) + var(--gap)) * -1));transition:transform 1s cubic-bezier(.7,0,.15,1)}
 .wk-s{position:absolute;left:0;width:100%;height:var(--H);top:calc(var(--k) * (var(--H) + var(--gap)) - var(--H) / 2);cursor:var(--cur-hand)}
-.wk-sk{position:absolute;inset:0;overflow:hidden;transform:skew(-9deg,-4deg) scale(.93);filter:grayscale(1);opacity:.42;transition:transform 1.05s cubic-bezier(.7,0,.15,1),filter .9s,opacity .9s;box-shadow:0 30px 60px rgba(20,20,40,0)}
-.wk-sk img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.22);transition:transform 1.3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.wk-s.active .wk-sk{transform:skew(-9deg,-4deg) scale(1);filter:none;opacity:1;box-shadow:0 30px 60px rgba(20,20,40,.18)}
-.wk-s.active .wk-sk img{transform:scale(1.02)}
-#work-section.moving .wk-s.active .wk-sk{transform:skew(-9deg,-9deg) scale(1.01)}
+/* Media stage: flat tinted card, one device playing a looping demo. No skew, no grayscale. */
+.wk-stage{position:absolute;inset:0;border-radius:28px;background:var(--bg,#E9E4F5);display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:.28;transform:scale(.94);transition:opacity .8s ease,transform 1s cubic-bezier(.7,0,.15,1)}
+.wk-s.active .wk-stage{opacity:1;transform:none}
+.wk-dev{height:86%;aspect-ratio:var(--ar,9/19.5);position:relative;flex:none}
+.wk-dev video,.wk-dev img{display:block;width:100%;height:100%;object-fit:cover}
+.wk-dev.f-phone{background:#111;border-radius:clamp(26px,3.4vh,40px);padding:clamp(5px,.8vh,9px);box-shadow:0 24px 50px rgba(17,17,30,.16)}
+.wk-dev.f-phone video,.wk-dev.f-phone img{border-radius:clamp(21px,2.8vh,32px)}
+.wk-dev.f-none{clip-path:inset(.4% .9% round 15% / 7.2%);filter:drop-shadow(0 24px 40px rgba(17,17,30,.14))}
+.wk-dev.f-screen{border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(17,17,30,.16)}
+.wk-s:not(.active) .wk-dev{pointer-events:none}
+/* 1. Tilt only while moving between projects; flat and readable at rest */
+#work-section.moving .wk-s .wk-stage{transform:skew(-7deg,-3deg) scale(.95);transition:opacity .8s ease,transform .45s cubic-bezier(.5,0,.75,0)}
+/* 2. Light "Next" hint */
+.wk-next{position:absolute;left:var(--pg);bottom:7vh;z-index:3;display:flex;align-items:center;gap:14px;background:none;border:none;padding:0;cursor:var(--cur-hand);font-family:var(--sans);color:var(--ink);text-align:left}
+.wk-next-img{width:64px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:#fff;box-shadow:0 4px 12px rgba(17,17,30,.1)}
+.wk-next-img img{width:100%;height:100%;object-fit:cover;display:block}
+.wk-next small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#8C8A85;margin-bottom:3px}
+.wk-next span{font-weight:700;font-size:.95rem}
+.wk-next i{font-style:normal;color:var(--pink);margin-left:.4rem;display:inline-block;transition:transform .3s}
+.wk-next:hover i{transform:translateX(5px)}
+.wk-next-body{transition:opacity .3s}
+#work-section.moving .wk-next-body,#work-section.moving .wk-next-img{opacity:.2}
+.wk-next-img{transition:opacity .3s}
 .wk-dots{position:absolute;right:2.2vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:3}
 .wk-dot{width:9px;height:24px;border-radius:9px;border:none;background:#b9bbc6;cursor:var(--cur-hand);padding:0;transition:background .4s,height .4s}
 .wk-dot.active{background:var(--pink);height:34px}
@@ -621,11 +635,10 @@ a{color:inherit;text-decoration:none}
   #work-section{height:auto;background:#F4EFE8;padding:4.5rem 0 3rem}
   .wk-pin{position:static;height:auto;min-height:0;overflow:visible}
   .wk-eyebrow{position:static;padding:0 var(--pg);margin-bottom:1.5rem}
-  .wk-d,.wk-left,.wk-thumb{display:none}
+  .wk-d,.wk-left,.wk-next{display:none}
   .wk-m{display:flex;flex-direction:column;gap:4.5rem;padding:0 var(--pg)}
   .wk-mc{text-decoration:none;color:var(--ink);display:block}
-  .wk-mc .wk-msk{aspect-ratio:16/10;overflow:hidden;border-radius:12px;margin:0 0 1.8rem}
-  .wk-mc img{width:100%;height:100%;object-fit:cover;display:block}
+  .wk-mc .wk-stage{position:relative;opacity:1;transform:none;aspect-ratio:4/4.4;margin:0 0 1.8rem;border-radius:22px}
   .wk-mc .wk-name{font-size:clamp(2.6rem,13vw,4rem)}
   .wk-mc .wk-desc{margin:1rem 0 1.2rem;font-size:1rem}
 }
@@ -4294,32 +4307,45 @@ function zlFilter(tag) {
 // ── WORK CARDS DATA ──
 const WORK_DATA=[
   {year:'2025',projects:[
-    {id:'01',name:'Wander Social',desc:'Built from zero. Rebuilt the post ecosystem to surface better matched hangout and people in your city.',tags:['social','ai','product design'],href:'#',page:'wander',img:'images/work/wander.webp',bg:'#DCE7FB',acc:'#E8196E'},
+    {id:'01',name:'Wander Social',desc:'Built from zero. Rebuilt the post ecosystem to surface better matched hangout and people in your city.',tags:['social','ai','product design'],href:'#',page:'wander',img:'images/work/wander.webp',vid:'images/wander/hl-ask.mp4',poster:'images/wander/hl-ask-poster.webp',frame:'phone',ar:'600/1330',bg:'#DCE7FB',acc:'#E8196E'},
   ]},
   {year:'2024',projects:[
-    {id:'02',name:'Gauth',desc:'Designed an AI-powered keyword card system for high school students to search, learn, and retain key concepts faster.',tags:['edtech','mobile'],href:'#',page:'gauth',img:'images/work/gauth.webp',bg:'#E6DFFB',acc:'#E8196E'},
-    {id:'03',name:'Scotiabank',desc:'Envisioned the future of personalized banking. Exploring how the young generation using AI to achieve financial wellbeing.',tags:['fintech','ux strategy'],href:'#',page:'scotia',img:'images/work/scotia.webp',bg:'#FBDFD8',acc:'#E8196E'},
+    {id:'02',name:'Gauth',desc:'Designed an AI-powered keyword card system for high school students to search, learn, and retain key concepts faster.',tags:['edtech','mobile'],href:'#',page:'gauth',img:'images/work/gauth.webp',vid:'images/gauth/keyword-card-screen.mp4',poster:'images/gauth/keyword-card-screen-poster.webp',frame:'none',ar:'520/1056',bg:'#E6DFFB',acc:'#E8196E'},
+    {id:'03',name:'Scotiabank',desc:'Envisioned the future of personalized banking. Exploring how the young generation using AI to achieve financial wellbeing.',tags:['fintech','ux strategy'],href:'#',page:'scotia',img:'images/work/scotia.webp',vid:'images/scotia/goal-setting.mp4',poster:'images/scotia/goal-setting-poster.webp',frame:'none',ar:'520/1060',bg:'#FBDFD8',acc:'#E8196E'},
   ]},
   {year:'2023',projects:[
-    {id:'04',name:'Phoenix Haier OS',desc:'Designed a calm, intentional smart home system that brings meaning and wellbeing to everyday domestic life.',tags:['iot','system design'],href:'#',page:'phoenix',img:'images/work/phoenix.webp',bg:'#DAEEE3',acc:'#E8196E'},
+    {id:'04',name:'Phoenix Haier OS',desc:'Designed a calm, intentional smart home system that brings meaning and wellbeing to everyday domestic life.',tags:['iot','system design'],href:'#',page:'phoenix',img:'images/work/phoenix.webp',vid:'images/phoenix/cs-2-8cc5e4.mp4',poster:'images/phoenix/cs-2-8cc5e4-poster.webp',frame:'screen',ar:'600/1066',bg:'#DAEEE3',acc:'#E8196E'},
   ]},
 ];
 
-// Build work showcase (vertical rail + skewed slides, wheel-stepped)
+// Build work showcase (vertical rail, one looping demo per project, scroll-stepped)
 const wc = document.getElementById('work-container');
 if(wc){
   const items=[]; WORK_DATA.forEach(g=>g.projects.forEach(p=>items.push({...p,year:g.year})));
   const n=items.length;
+  // One looping demo per project. frame: 'phone' = add a phone bezel, 'none' = video already has its own frame, 'screen' = rounded panel
+  const stage=p=>`<div class="wk-stage" style="--bg:${p.bg}"><div class="wk-dev f-${p.frame||'screen'}" style="--ar:${p.ar||'9/19.5'}">${p.vid
+    ?`<video muted loop playsinline preload="metadata" poster="${p.poster||p.img}" aria-label="${p.name} demo"><source src="${p.vid}" type="video/mp4"></video>`
+    :`<img src="${p.img}" alt="${p.name}" draggable="false">`}</div></div>`;
   wc.innerHTML=`<div class="wk-d">
     <div class="wk-left">${items.map((p,i)=>`<div class="wk-info" data-i="${i}"><h3 class="wk-name">${p.name}</h3><p class="wk-desc">${p.desc}</p><button class="wk-cta" onclick="goto('${p.page}')">Read case study <i>→</i></button></div>`).join('')}</div>
-    <div class="wk-thumb" title="Next project"><img alt=""><span>Next</span></div>
-    <div class="wk-right"><div class="wk-rail">${items.map((p,i)=>`<div class="wk-s" style="--k:${i}" data-i="${i}"><div class="wk-sk"><img src="${p.img}" alt="${p.name}" draggable="false"></div></div>`).join('')}</div></div>
+    <div class="wk-right"><div class="wk-rail">${items.map((p,i)=>`<div class="wk-s" style="--k:${i}" data-i="${i}">${stage(p)}</div>`).join('')}</div></div>
+    <button class="wk-next" type="button" aria-label="Next project"><span class="wk-next-img"><img alt=""></span><span class="wk-next-body"><small></small><span></span><i>→</i></span></button>
     <div class="wk-dots">${items.map((_,i)=>`<button class="wk-dot" aria-label="Project ${i+1}"></button>`).join('')}</div>
   </div>
-  <div class="wk-m">${items.map(p=>`<a class="wk-mc" href="#" onclick="goto('${p.page}');return false;"><div class="wk-msk"><img src="${p.img}" alt="${p.name}"></div><h3 class="wk-name">${p.name}</h3><p class="wk-desc">${p.desc}</p><span class="wk-cta">Read case study <i>→</i></span></a>`).join('')}</div>`;
+  <div class="wk-m">${items.map(p=>`<a class="wk-mc" href="#" onclick="goto('${p.page}');return false;">${stage(p)}<h3 class="wk-name">${p.name}</h3><p class="wk-desc">${p.desc}</p><span class="wk-cta">Read case study <i>→</i></span></a>`).join('')}</div>`;
   const sec=document.getElementById('work-section');
   const infos=[...wc.querySelectorAll('.wk-info')], slides=[...wc.querySelectorAll('.wk-s')], dots=[...wc.querySelectorAll('.wk-dot')];
-  const thumb=wc.querySelector('.wk-thumb'), thumbImg=thumb.querySelector('img');
+  const vids=slides.map(el=>el.querySelector('video'));
+  const nextBtn=wc.querySelector('.wk-next'), nextImg=nextBtn.querySelector('img'), nextLbl=nextBtn.querySelector('small'), nextName=nextBtn.querySelector('.wk-next-body>span');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Only the active project's video plays, and only while the section is on screen
+  let onScreen=false;
+  function syncVideos(){ vids.forEach((v,k)=>{ if(!v) return; if(onScreen&&k===cur&&!reduce){ v.play().catch(()=>{}) } else v.pause() }) }
+  new IntersectionObserver(es=>{ onScreen=es[0].isIntersecting; syncVideos() },{threshold:.15}).observe(sec);
+  // Mobile cards: play each when visible
+  const mio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting&&!reduce) v.play().catch(()=>{}); else v.pause() }),{threshold:.4});
+  wc.querySelectorAll('.wk-m video').forEach(v=>mio.observe(v));
   let cur=-1;
   function setActive(i){
     if(i===cur) return; const first=cur<0; cur=i;
@@ -4329,15 +4355,10 @@ if(wc){
     slides.forEach((el,k)=>el.classList.toggle('active',k===i));
     dots.forEach((el,k)=>el.classList.toggle('active',k===i));
     document.getElementById('wk-year').textContent=items[i].year;
-    const nextSrc=items[(i+1)%n].img;
-    if(first){ thumbImg.src=nextSrc; } else {
-      const P='perspective(700px) ';
-      thumb.animate([{transform:P+'rotateX(0deg)'},{transform:P+'rotateX(-90deg)'}],{duration:300,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).onfinish=()=>{
-        thumbImg.src=nextSrc;
-        thumb.animate([{transform:P+'rotateX(90deg)'},{transform:P+'rotateX(0deg)'}],{duration:450,easing:'cubic-bezier(.15,.7,.3,1)',delay:120,fill:'both'});
-      };
-      sec.classList.add('moving'); setTimeout(()=>sec.classList.remove('moving'),650);
-    }
+    const nx=items[(i+1)%n];
+    nextImg.src=nx.img; nextLbl.textContent='Next'; nextName.textContent=nx.name;
+    if(!first){ sec.classList.add('moving'); clearTimeout(sec._mv); sec._mv=setTimeout(()=>sec.classList.remove('moving'),520) }
+    syncVideos();
   }
   // Scroll-linked: the section is n viewports tall with a sticky stage, so ANY scroll input
   // (wheel anywhere, trackpad, touch, scrollbar, keys) moves through the projects.
@@ -4354,7 +4375,7 @@ if(wc){
   const goTo=i=>window.scrollTo({top:secTop()+i*innerHeight,behavior:'smooth'});
   dots.forEach((dt,i)=>dt.addEventListener('click',()=>goTo(i)));
   slides.forEach((el,i)=>el.addEventListener('click',()=>{ if(i===cur) goto(items[i].page); else goTo(i) }));
-  thumb.addEventListener('click',()=>goTo((cur+1)%n));
+  nextBtn.addEventListener('click',()=>goTo((cur+1)%n));
   setActive(0); onScroll();
 }
 
